@@ -136,9 +136,6 @@ These manual checks were performed locally; automated live-database integration 
 
 **ChatGPT (OpenAI):** Used for code review, debugging assistance, implementing and reviewing input-validation changes, and README preparation. I reviewed the suggested changes and tested the application locally.
 
-No other AI tools were used.  
-*(If you used another AI tool during development, add its name and what you used it for here.)*
-
 ## Project structure
 
 ```text
