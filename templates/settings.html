@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="manifest"
+href="/static/manifest.json">
+
+<meta name="theme-color"
+content="#8b5cf6">
+
+<meta name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>Settings</title>
+
+<style>
+
+.profile-card{
+text-align:center;
+padding:28px;
+}
+
+.profile-avatar{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+color:#fff;
+background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+box-shadow:0 18px 40px rgba(139,92,246,.35);
+margin-bottom:18px;
+}
+
+.profile-role{
+display:inline-block;
+margin-top:12px;
+padding:8px 18px;
+border-radius:999px;
+background:rgba(255,255,255,.08);
+font-size:13px;
+font-weight:700;
+}
+
+.settings-grid{
+display:grid;
+gap:16px;
+}
+
+.setting-card{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px;
+border-radius:22px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.08);
+text-decoration:none;
+color:#fff;
+transition:.3s;
+}
+
+.setting-card:hover{
+transform:translateY(-4px);
+background:rgba(255,255,255,.12);
+}
+
+.setting-left{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.setting-icon{
+width:52px;
+height:52px;
+border-radius:16px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+color:#fff;
+}
+
+.setting-title{
+font-weight:700;
+font-size:16px;
+}
+
+.setting-sub{
+font-size:13px;
+color:#cbd5e1;
+margin-top:4px;
+}
+
+.logout-card .setting-icon{
+background:linear-gradient(135deg,#ef4444,#f97316);
+}
+
+.arrow{
+font-size:18px;
+opacity:.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="/"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</a>
+
+<div>
+
+<div class="title-main">
+Settings
+</div>
+
+<div class="title-sub">
+Manage your apartment account
+</div>
+
+</div>
+
+</div>
+
+<!-- PROFILE -->
+
+<div class="card profile-card">
+
+<div class="profile-avatar">
+
+<i class="fa-solid fa-user"></i>
+
+</div>
+
+<h2>
+
+{{ session['user'] }}
+
+</h2>
+
+<div class="profile-role">
+
+{{ session['role']|upper }}
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div class="settings-grid">
+
+{% if session['role']=="admin" %}
+
+<a href="/add_owner"
+class="setting-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-user-plus"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+Add Owner
+</div>
+
+<div class="setting-sub">
+Create apartment owner account
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+<a href="/show_owners"
+class="setting-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+View Owners
+</div>
+
+<div class="setting-sub">
+Manage owner accounts
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+<a href="/edit_apartment"
+class="setting-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-building"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+Edit Apartment
+</div>
+
+<div class="setting-sub">
+Apartment details
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+<a href="/change_opening_balance"
+class="setting-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-wallet"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+Opening Balance
+</div>
+
+<div class="setting-sub">
+Update current opening balance
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+<a href="/change_maintenance"
+class="setting-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+Maintenance Amount
+</div>
+
+<div class="setting-sub">
+Change monthly maintenance
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+{% endif %}
+
+<a href="/change_password"
+class="setting-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-key"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+Change Password
+</div>
+
+<div class="setting-sub">
+Keep your account secure
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+<a href="/logout"
+class="setting-card logout-card">
+
+<div class="setting-left">
+
+<div class="setting-icon">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+</div>
+
+<div>
+
+<div class="setting-title">
+Logout
+</div>
+
+<div class="setting-sub">
+Sign out from your account
+</div>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right arrow"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll('.card,.setting-card').forEach((el,i)=>{
+
+el.style.opacity=0;
+el.style.transform='translateY(25px)';
+
+setTimeout(()=>{
+
+el.style.transition='.45s ease';
+
+el.style.opacity=1;
+
+el.style.transform='translateY(0)';
+
+},i*80);
+
+});
+
+</script>
+
+<script>
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker.register('/static/sw.js');
+
+}
+
+</script>
+
+</body>
+
+</html>

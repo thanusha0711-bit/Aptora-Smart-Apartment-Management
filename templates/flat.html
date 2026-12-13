@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="manifest"
+href="/static/manifest.json">
+
+<meta name="theme-color"
+content="#0f172a">
+
+<meta name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>
+{{ apartment_name }} - Flat {{ flat[1] }}
+</title>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+    <a href="/flats" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div>
+
+    <h2>Flat {{ flat[1] }}</h2>
+
+    <div class="title-sub">
+    {{ apartment_name }}
+    </div>
+
+    </div>
+
+    </div>
+
+    <!-- FLAT INFO -->
+
+    <div class="card balance-card">
+
+    <div class="flat-title">
+
+    <div class="flat-icon">
+    <i class="fa-solid fa-building-user"></i>
+    </div>
+
+    <div>
+    <h2>Flat {{ flat[1] }}</h2>
+    <p>{{ flat[2] }}</p>
+    </div>
+
+    </div>
+
+    <div class="stats-grid">
+
+    <div class="stat-card">
+
+    <small>Total Paid</small>
+
+    <h2>₹{{ total }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+    <small>Status</small>
+
+    {% if total > 0 %}
+    <h2 style="color:#22c55e;">Paid</h2>
+    {% else %}
+    <h2 style="color:#ef4444;">Due</h2>
+    {% endif %}
+
+    </div>
+
+    </div>
+
+    </div>
+
+        <span class="badge">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            {{ apartment_name }}
+
+        </span>
+
+    </div>
+
+    <!-- DOWNLOAD -->
+
+    <a href="/download_flat_page/{{ flat[0] }}">
+
+        <button>
+
+        <i class="fa-solid fa-file-arrow-down"></i>
+
+        Download Statement
+
+        </button>
+
+    </a>
+
+    <!-- ADD MAINTENANCE -->
+
+    {% if session.get('role') == 'admin' %}
+
+    <div class="card"
+    id="addForm">
+
+        <h3>
+            Add Maintenance Payment
+        </h3>
+
+        <form method="POST">
+
+            <label>
+                Amount
+            </label>
+
+            <input
+            type="number"
+            name="amount"
+            required>
+
+            <label>
+                Date
+            </label>
+
+            <input
+            type="date"
+            name="date"
+            required>
+
+            <label>
+                Months Covered
+            </label>
+
+            <select
+            name="months_paid">
+
+                <option value="1">
+                    1 Month
+                </option>
+
+                <option value="3">
+                    3 Months
+                </option>
+
+                <option value="6">
+                    6 Months
+                </option>
+
+                <option value="12">
+                    12 Months
+                </option>
+
+            </select>
+
+            <label>
+                Description
+            </label>
+
+            <input
+            type="text"
+            name="description"
+            placeholder="Maintenance / Repair / Water Bill">
+
+            <button type="submit">
+
+                Add Maintenance
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+    <!-- HISTORY -->
+
+    <div class="card">
+
+        <h3>
+            {{ apartment_name }} History
+        </h3>
+
+        <div class="timeline-item card"></div>
+
+            {% for h in history %}
+
+            <div class="timeline-item">
+
+                <div class="timeline-left">
+
+                    <h4>
+
+                        {{ h[3] if h[3] else "Maintenance Bill" }}
+
+                    </h4>
+
+                    <small>
+
+                        {% if h[2] %}
+                        {{ h[2].strftime('%d %b %Y') }}
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+                <div class="timeline-right">
+
+                    <h3 style="color:#4f8cff;">
+
+                        ₹{{ h[1] }}
+                        
+                    </h3>
+
+                    {% if session.get('role') == 'admin' %}
+
+                    <a href="/edit_collection/{{ h[0] }}">
+
+                        <button class="edit-btn">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+                    </a>
+
+                    <button
+                    class="delete-btn"
+                    onclick="location.href='/delete_collection/{{ h[0] }}'">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            {% if history|length == 0 %}
+
+            <p
+            style="
+            text-align:center;
+            color:#cbd5e1;
+            ">
+
+                No maintenance records found.
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FLOATING BUTTON -->
+
+{% if session.get('role') == 'admin' %}
+
+<a href="#addForm" class="fab">
+
+    <i class="fa-solid fa-plus"></i>
+
+</a>
+
+{% endif %}
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<!-- ANIMATIONS -->
+
+<script>
+
+document
+.querySelectorAll(
+'.card,.timeline-item'
+)
+.forEach((el,i)=>{
+
+    el.style.opacity = 0;
+
+    el.style.transform =
+    'translateY(25px)';
+
+    setTimeout(()=>{
+
+        el.style.transition =
+        '.45s ease';
+
+        el.style.opacity = 1;
+
+        el.style.transform =
+        'translateY(0)';
+
+    }, i*80);
+
+});
+
+</script>
+
+<!-- PWA -->
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+    navigator
+    .serviceWorker
+    .register('/static/sw.js');
+
+}
+
+</script>
+
+</body>
+</html>

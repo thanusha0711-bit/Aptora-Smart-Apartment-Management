@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest"
+href="/static/manifest.json">
+
+<meta name="theme-color"
+content="#0b1220">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>Edit Maintenance</title>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="javascript:history.back()"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</a>
+
+<div>
+
+<div class="title-main">
+Maintenance
+</div>
+
+<div class="title-sub">
+Update payment details
+</div>
+
+</div>
+
+</div>
+
+<!-- FORM -->
+
+<div class="card">
+
+<form method="POST">
+
+<label>
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+Amount
+
+</label>
+
+<input
+type="number"
+name="amount"
+value="{{ collection[2] }}"
+required>
+
+<label>
+
+<i class="fa-solid fa-calendar"></i>
+
+Payment Date
+
+</label>
+
+<input
+type="date"
+name="date"
+value="{{ collection[3] }}"
+required>
+
+<label>
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Months Covered
+
+</label>
+
+<select name="months_paid">
+
+<option value="1"
+{% if collection[5]==1 %}selected{% endif %}>
+1 Month
+</option>
+
+<option value="3"
+{% if collection[5]==3 %}selected{% endif %}>
+3 Months
+</option>
+
+<option value="6"
+{% if collection[5]==6 %}selected{% endif %}>
+6 Months
+</option>
+
+<option value="12"
+{% if collection[5]==12 %}selected{% endif %}>
+12 Months
+</option>
+
+</select>
+
+<label>
+
+<i class="fa-solid fa-file-lines"></i>
+
+Description
+
+</label>
+
+<input
+type="text"
+name="description"
+value="{{ collection[4] }}"
+placeholder="Maintenance / Water Bill">
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Changes
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll('.card').forEach((el,i)=>{
+
+el.style.opacity=0;
+el.style.transform='translateY(25px)';
+
+setTimeout(()=>{
+
+el.style.transition='.45s ease';
+el.style.opacity=1;
+el.style.transform='translateY(0)';
+
+},i*80);
+
+});
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker.register('/static/sw.js');
+
+}
+
+</script>
+
+</body>
+</html>

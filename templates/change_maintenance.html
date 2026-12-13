@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Change Maintenance</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="/settings"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</a>
+
+<div>
+
+<h3>Maintenance Amount</h3>
+
+<p style="color:var(--muted);margin-top:4px;">
+Update Monthly Maintenance
+</p>
+
+</div>
+
+</div>
+
+<!-- FORM -->
+
+<div class="card">
+
+<div style="text-align:center;margin-bottom:25px;">
+
+<div style="
+width:75px;
+height:75px;
+margin:auto;
+border-radius:24px;
+background:linear-gradient(135deg,#4f8cff,#00d4ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+box-shadow:0 12px 30px rgba(79,140,255,.35);
+">
+
+<i class="fa-solid fa-wallet"></i>
+
+</div>
+
+</div>
+
+<form method="POST">
+
+<label>
+
+Monthly Maintenance Amount
+
+</label>
+
+<div style="position:relative;">
+
+<i class="fa-solid fa-indian-rupee-sign"
+style="
+position:absolute;
+left:18px;
+top:50%;
+transform:translateY(-50%);
+color:#94a3b8;
+"></i>
+
+<input
+type="number"
+name="amount"
+placeholder="Enter Amount"
+style="padding-left:48px;"
+required>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+&nbsp;
+
+Update Maintenance
+
+</button>
+
+</form>
+
+</div>
+
+<!-- INFO CARD -->
+
+<div class="card">
+
+<h3>
+
+<i class="fa-solid fa-circle-info"></i>
+
+&nbsp;
+
+Information
+
+</h3>
+
+<p style="color:var(--muted);line-height:1.7;">
+
+Updating the maintenance amount will be used as the default monthly maintenance for all future collections.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".card").forEach((el,i)=>{
+
+el.style.opacity=0;
+el.style.transform="translateY(25px)";
+
+setTimeout(()=>{
+
+el.style.transition=".45s ease";
+el.style.opacity=1;
+el.style.transform="translateY(0)";
+
+},i*120);
+
+});
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker.register('/static/sw.js');
+
+}
+
+</script>
+
+</body>
+
+</html>

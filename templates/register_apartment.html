@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="manifest"
+href="/static/manifest.json">
+
+<meta name="theme-color"
+content="#8b5cf6">
+
+<meta name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>Register Apartment</title>
+
+<style>
+
+.register-icon{
+width:90px;
+height:90px;
+margin:0 auto 20px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+color:#fff;
+font-size:38px;
+box-shadow:0 18px 40px rgba(139,92,246,.35);
+}
+
+.page-title{
+text-align:center;
+margin-bottom:28px;
+}
+
+.page-title h2{
+margin:0;
+font-size:28px;
+}
+
+.page-title p{
+margin-top:8px;
+color:var(--muted);
+font-size:14px;
+}
+
+.section-title{
+margin:25px 0 15px;
+font-size:18px;
+font-weight:700;
+color:#fff;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.flat-card{
+padding:18px;
+margin-bottom:15px;
+border-radius:22px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.flat-number{
+position:absolute;
+top:12px;
+right:15px;
+font-size:13px;
+font-weight:700;
+color:#cbd5e1;
+}
+
+.flat-wrapper{
+position:relative;
+}
+
+.add-flat-btn{
+margin-top:10px;
+background:linear-gradient(135deg,#06b6d4,#8b5cf6);
+}
+
+.register-btn{
+margin-top:20px;
+font-size:17px;
+padding:15px;
+}
+
+</style>
+
+</head>
+
+<body class="login-page">
+
+<div class="login-wrap">
+
+<div class="login-card">
+
+<div class="register-icon">
+<i class="fa-solid fa-building-circle-check"></i>
+</div>
+
+<div class="page-title">
+
+<h2>Register Apartment</h2>
+
+<p>
+Create your own apartment management portal in minutes.
+</p>
+
+</div>
+
+<form method="POST">
+
+<label>
+Apartment Name
+</label>
+
+<input
+type="text"
+name="apartment_name"
+placeholder="e.g. Green Valley Residency"
+required>
+
+<label>
+Address
+</label>
+
+<input
+type="text"
+name="address"
+placeholder="Apartment Address"
+required>
+
+<label>
+Monthly Maintenance
+</label>
+
+<input
+type="number"
+name="maintenance_amount"
+placeholder="₹ Monthly Amount"
+required>
+
+<label>
+Opening Balance
+</label>
+
+<input
+type="number"
+name="opening_balance"
+placeholder="₹ Opening Balance"
+required>
+
+<label>
+Admin Username
+</label>
+
+<input
+type="text"
+name="username"
+placeholder="Admin Username"
+required>
+
+<label>
+Admin Password
+</label>
+
+<input
+type="password"
+name="password"
+placeholder="Create Password"
+required>
+
+<div class="section-title">
+
+<i class="fa-solid fa-building"></i>
+
+Flat Details
+
+</div>
+
+<div id="flats-container">
+
+<div class="flat-card flat-wrapper">
+
+<div class="flat-number">
+Flat 1
+</div>
+
+<label>
+Flat Number
+</label>
+
+<input
+type="text"
+name="flat_no[]"
+placeholder="101"
+required>
+
+<label>
+Owner Name
+</label>
+
+<input
+type="text"
+name="owner_name[]"
+placeholder="Owner Name"
+required>
+
+</div>
+
+</div>
+
+<button
+type="button"
+class="add-flat-btn"
+onclick="addFlat()">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Another Flat
+
+</button>
+
+<button
+type="submit"
+class="register-btn">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Create Apartment
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+let flatCount=1;
+
+function addFlat(){
+
+flatCount++;
+
+let container=document.getElementById("flats-container");
+
+let div=document.createElement("div");
+
+div.className="flat-card flat-wrapper";
+
+div.innerHTML=`
+
+<div class="flat-number">
+Flat ${flatCount}
+</div>
+
+<label>
+Flat Number
+</label>
+
+<input
+type="text"
+name="flat_no[]"
+placeholder="${100+flatCount}"
+required>
+
+<label>
+Owner Name
+</label>
+
+<input
+type="text"
+name="owner_name[]"
+placeholder="Owner Name"
+required>
+
+`;
+
+container.appendChild(div);
+
+div.style.opacity=0;
+div.style.transform="translateY(25px)";
+
+setTimeout(()=>{
+
+div.style.transition=".4s";
+
+div.style.opacity=1;
+
+div.style.transform="translateY(0)";
+
+},100);
+
+}
+
+document.querySelector(".login-card").style.opacity=0;
+document.querySelector(".login-card").style.transform="translateY(30px)";
+
+setTimeout(()=>{
+
+document.querySelector(".login-card").style.transition=".45s ease";
+
+document.querySelector(".login-card").style.opacity=1;
+
+document.querySelector(".login-card").style.transform="translateY(0)";
+
+},150);
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker.register('/static/sw.js');
+
+}
+
+</script>
+
+</body>
+
+</html>

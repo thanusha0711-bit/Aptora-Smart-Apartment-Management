@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<link rel="manifest"
+href="/static/manifest.json">
+
+<meta name="theme-color"
+content="#0b1220">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>Expenses</title>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="/"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</a>
+
+<div>
+
+<div class="title-main">
+Expenses
+</div>
+
+<div class="title-sub">
+Expense Management
+</div>
+
+</div>
+
+</div>
+
+<!-- ADD EXPENSE -->
+
+{% if session.get('role')=="admin" %}
+
+<div class="card">
+
+<h3>
+
+<i class="fa-solid fa-plus-circle"></i>
+
+Add Expense
+
+</h3>
+
+<form method="POST">
+
+<label>Category</label>
+
+<select name="category" required>
+
+<option>Security</option>
+<option>Water</option>
+<option>Electricity</option>
+<option>Lift</option>
+<option>Transformer</option>
+<option>Garbage</option>
+<option>Miscellaneous</option>
+
+</select>
+
+<label>Amount</label>
+
+<input
+type="number"
+name="amount"
+placeholder="Enter amount"
+required>
+
+<label>Date</label>
+
+<input
+type="date"
+name="date"
+required>
+
+<label>Description</label>
+
+<input
+type="text"
+name="description"
+placeholder="Optional description">
+
+<button type="submit">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Expense
+
+</button>
+
+</form>
+
+</div>
+
+{% endif %}
+
+<!-- SUMMARY -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<small>Total Expenses</small>
+
+<h2 style="color:#ef4444;">
+
+₹{{ total_expenses }}
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<small>Total Categories</small>
+
+<h2 style="color:#38bdf8;">
+
+{{ categories|length }}
+
+</h2>
+
+</div>
+
+</div>
+
+<!-- CHART -->
+
+<div class="card chart-card">
+
+<h3>
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Expense Analytics
+
+</h3>
+
+<div class="chart-wrapper">
+
+<canvas id="expenseChart"></canvas>
+
+</div>
+
+</div>
+
+<!-- DOWNLOAD -->
+
+<div class="stats-grid">
+
+<a href="/download_expenses_page"
+style="text-decoration:none;">
+
+<div class="stat-card">
+
+<h3>
+
+<i class="fa-solid fa-file-pdf"></i>
+
+</h3>
+
+<small>
+
+Download PDF
+
+</small>
+
+</div>
+
+</a>
+
+<a href="/download_expenses_excel"
+style="text-decoration:none;">
+
+<div class="stat-card">
+
+<h3>
+
+<i class="fa-solid fa-file-excel"></i>
+
+</h3>
+
+<small>
+
+Download Excel
+
+</small>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- HISTORY -->
+
+<div class="card">
+
+<h3>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Expense History
+
+</h3>
+
+<div class="timeline">
+
+{% for e in expenses %}
+
+<div class="timeline-item">
+
+<div class="timeline-left">
+
+<h4>
+
+{{ e[1] }}
+
+</h4>
+
+<small>
+
+{% if e[3] %}
+{{ e[3].strftime('%d %b %Y') }}
+{% endif %}
+
+</small>
+
+<p>
+
+{{ e[4] }}
+
+</p>
+
+</div>
+
+<div class="timeline-right">
+
+<h4 style="color:#ef4444;">
+
+₹{{ e[2] }}
+
+</h4>
+
+{% if session.get('role')=="admin" %}
+
+<a href="/edit_expense/{{ e[0] }}">
+
+<button class="edit-btn">
+
+<i class="fa-solid fa-pen"></i>
+
+</button>
+
+</a>
+
+<button
+class="delete-btn"
+onclick="location.href='/delete_expense/{{ e[0] }}'">
+
+<i class="fa-solid fa-trash"></i>
+
+</button>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(
+
+document.getElementById("expenseChart"),
+
+{
+
+type:"doughnut",
+
+data:{
+
+labels:{{ categories|tojson|safe }},
+
+datasets:[{
+
+data:{{ values|tojson|safe }},
+
+backgroundColor:[
+
+"#4f8cff",
+
+"#ef4444",
+
+"#22c55e",
+
+"#f59e0b",
+
+"#06b6d4",
+
+"#8b5cf6",
+
+"#ec4899"
+
+],
+
+borderWidth:0
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false,
+
+plugins:{
+
+legend:{
+
+labels:{
+
+color:"#ffffff"
+
+}
+
+}
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+<script>
+
+document.querySelectorAll(".card,.timeline-item").forEach((el,i)=>{
+
+el.style.opacity=0;
+
+el.style.transform="translateY(20px)";
+
+setTimeout(()=>{
+
+el.style.transition=".45s";
+
+el.style.opacity=1;
+
+el.style.transform="translateY(0)";
+
+},i*70);
+
+});
+
+if("serviceWorker" in navigator){
+
+navigator.serviceWorker.register("/static/sw.js");
+
+}
+
+</script>
+
+</body>
+
+</html>

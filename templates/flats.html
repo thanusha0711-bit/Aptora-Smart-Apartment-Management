@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="manifest" href="/static/manifest.json">
+
+<meta name="theme-color" content="#0f172a">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>{{ apartment_name }} - Flats</title>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="javascript:history.back()"
+class="back-btn">
+<i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<div>
+    <h3>{{ apartment_name }}</h3>
+    <small style="color:#a5b4cf;">
+        Flats Management
+    </small>
+</div>
+
+</div>
+
+<div class="card balance-card">
+
+    <small>Apartment Overview</small>
+
+    <h2>{{ apartment_name }}</h2>
+
+    <p style="margin-top:8px;color:var(--muted);">
+        <i class="fa-solid fa-building"></i>
+        {{ flats|length }} Flats
+    </p>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="card">
+
+<div class="search-wrapper">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search flat or owner">
+
+</div>
+
+</div>
+
+<!-- DOWNLOAD BUTTON -->
+
+<div class="card">
+
+<a href="/download_collections_excel"
+style="text-decoration:none;">
+
+<button>
+
+<i class="fa-solid fa-file-excel"></i>
+
+Download Excel Report
+
+</button>
+
+</a>
+
+</div>
+
+<!-- FLATS GRID -->
+
+<div class="flats-grid" id="flatGrid">
+
+{% for f in flats %}
+
+<a href="/flat/{{ f[0] }}"
+class="flat-card flat-item">
+
+<div class="flat-title">
+
+<div class="flat-icon">
+
+<i class="fa-solid fa-building-user"></i>
+
+</div>
+
+<div>
+
+<h3>Flat {{ f[1] }}</h3>
+
+<p>{{ f[2] }}</p>
+
+</div>
+
+</div>
+
+<div class="flat-amount">
+
+₹{{ f[3] }}
+
+</div>
+
+{% if f[4] %}
+
+<span class="badge badge-paid">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Paid
+
+</span>
+
+{% else %}
+
+<span class="badge badge-due">
+
+<i class="fa-solid fa-clock"></i>
+
+Due
+
+</span>
+
+{% endif %}
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+const searchInput =
+document.getElementById('searchInput');
+
+const flatItems =
+document.querySelectorAll('.flat-item');
+
+searchInput.addEventListener('keyup', () => {
+
+    const value =
+    searchInput.value.toLowerCase();
+
+    flatItems.forEach(item => {
+
+        const text =
+        item.innerText.toLowerCase();
+
+        item.style.display =
+        text.includes(value)
+        ? 'block'
+        : 'none';
+
+    });
+
+});
+
+</script>
+
+<!-- ANIMATION -->
+
+<script>
+
+document.querySelectorAll('.card,.flat-card,.timeline-item')
+.forEach((el,i)=>{
+
+    el.style.opacity = 0;
+
+    el.style.transform = 'translateY(25px)';
+
+    setTimeout(()=>{
+
+        el.style.transition = '.45s ease';
+
+        el.style.opacity = 1;
+
+        el.style.transform = 'translateY(0)';
+
+    }, i*80);
+
+});
+
+</script>
+
+<!-- DARK MODE -->
+
+<script>
+
+document.addEventListener(
+"DOMContentLoaded",
+function () {
+
+    const savedTheme =
+    localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+
+        document.body.classList.add("dark");
+
+        document.documentElement.classList.add("dark");
+
+    }
+
+});
+
+function toggleDark() {
+
+    document.body.classList.toggle("dark");
+
+    document.documentElement.classList.toggle("dark");
+
+    const theme =
+    document.body.classList.contains("dark")
+    ? "dark"
+    : "light";
+
+    localStorage.setItem("theme", theme);
+
+}
+
+</script>
+
+<!-- PWA -->
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+    navigator.serviceWorker
+    .register('/static/sw.js')
+    .then(() =>
+    console.log("Service Worker Registered"));
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="manifest"
+href="/static/manifest.json">
+
+<meta name="theme-color"
+content="#8b5cf6">
+
+<meta name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black">
+
+<link rel="apple-touch-icon"
+href="{{ url_for('static', filename='icon-192.png') }}">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<title>Owners</title>
+
+<style>
+
+.owner-card{
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:16px;
+}
+
+.owner-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.owner-info{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.owner-avatar{
+width:60px;
+height:60px;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+color:#fff;
+font-size:24px;
+box-shadow:0 10px 25px rgba(139,92,246,.35);
+}
+
+.owner-name{
+font-size:20px;
+font-weight:700;
+}
+
+.owner-role{
+margin-top:5px;
+display:inline-block;
+padding:6px 12px;
+border-radius:999px;
+background:rgba(255,255,255,.1);
+font-size:12px;
+font-weight:700;
+}
+
+.owner-details{
+display:grid;
+gap:12px;
+}
+
+.detail-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 15px;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+}
+
+.detail-label{
+font-size:13px;
+color:#cbd5e1;
+}
+
+.detail-value{
+font-weight:600;
+text-align:right;
+word-break:break-word;
+}
+
+.owner-actions{
+display:flex;
+gap:12px;
+margin-top:8px;
+}
+
+.owner-actions a{
+flex:1;
+text-decoration:none;
+}
+
+.create-btn{
+margin-bottom:15px;
+}
+
+.empty-card{
+text-align:center;
+padding:35px;
+}
+
+.empty-icon{
+font-size:55px;
+margin-bottom:15px;
+color:#8b5cf6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="/settings"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</a>
+
+<div>
+
+<div class="title-main">
+
+Owners
+
+</div>
+
+<div class="title-sub">
+
+Manage Apartment Owners
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CREATE OWNER -->
+
+<a href="/add_owner"
+class="create-btn"
+style="text-decoration:none;">
+
+<button>
+
+<i class="fa-solid fa-user-plus"></i>
+
+Create New Owner
+
+</button>
+
+</a>
+
+<!-- OWNER LIST -->
+
+{% if owners %}
+
+{% for owner in owners %}
+
+<div class="card owner-card">
+
+<div class="owner-top">
+
+<div class="owner-info">
+
+<div class="owner-avatar">
+
+<i class="fa-solid fa-user"></i>
+
+</div>
+
+<div>
+
+<div class="owner-name">
+
+{{ owner[1] }}
+
+</div>
+
+<div class="owner-role">
+
+{{ owner[4]|upper }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="owner-details">
+
+<div class="detail-row">
+
+<div class="detail-label">
+
+Username
+
+</div>
+
+<div class="detail-value">
+
+{{ owner[1] }}
+
+</div>
+
+</div>
+
+<div class="detail-row">
+
+<div class="detail-label">
+
+Password
+
+</div>
+
+<div class="detail-value">
+
+{{ owner[2] }}
+
+</div>
+
+</div>
+
+<div class="detail-row">
+
+<div class="detail-label">
+
+Assigned Flats
+
+</div>
+
+<div class="detail-value">
+
+{{ owner[3] if owner[3] else "None" }}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="owner-actions">
+
+<a href="/edit_owner/{{ owner[0] }}">
+
+<button>
+
+<i class="fa-solid fa-pen"></i>
+
+Edit
+
+</button>
+
+</a>
+
+{% if owner[4] != "admin" %}
+
+<a href="/delete_owner/{{ owner[0] }}"
+onclick="return confirm('Delete this owner?');">
+
+<button class="delete-btn">
+
+<i class="fa-solid fa-trash"></i>
+
+Delete
+
+</button>
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="card empty-card">
+
+<div class="empty-icon">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<h2>
+
+No Owners Found
+
+</h2>
+
+<p>
+
+There are no owner accounts available.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll('.card').forEach((el,i)=>{
+
+el.style.opacity=0;
+
+el.style.transform='translateY(25px)';
+
+setTimeout(()=>{
+
+el.style.transition='.45s ease';
+
+el.style.opacity=1;
+
+el.style.transform='translateY(0)';
+
+},i*80);
+
+});
+
+</script>
+
+<script>
+
+if('serviceWorker' in navigator){
+
+navigator.serviceWorker.register('/static/sw.js');
+
+}
+
+</script>
+
+</body>
+
+</html>

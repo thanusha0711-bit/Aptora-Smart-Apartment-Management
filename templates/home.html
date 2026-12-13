@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ apartment_name }}</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div>
+
+<small style="color:#9ca3af;">
+Welcome back
+</small>
+
+<h2 style="margin-top:6px;">
+{{ session['user'] }}
+</h2>
+
+<p style="margin-top:6px;color:#cbd5e1;">
+{{ apartment_name }}
+</p>
+
+</div>
+
+<div class="badge">
+
+{{ session['role']|upper }}
+
+</div>
+
+</div>
+
+<!-- BALANCE CARDS -->
+
+<div class="stats-grid">
+
+<div class="stat-card balance-card">
+
+<small>Opening Balance</small>
+
+<h2>
+
+₹{{ opening_balance }}
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<small>Current Balance</small>
+
+<h2 style="color:#22c55e">
+
+₹{{ balance }}
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<small>Total Collection</small>
+
+<h2 style="color:#38bdf8">
+
+₹{{ total_collection }}
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<small>Total Expense</small>
+
+<h2 style="color:#ef4444">
+
+₹{{ total_expense }}
+
+</h2>
+
+</div>
+
+</div>
+
+<!-- APARTMENT INFO -->
+
+<div class="card">
+
+<h3>
+
+Apartment Summary
+
+</h3>
+
+<br>
+
+<p>
+
+<b>Apartment Code</b><br>
+
+{{ apartment_code }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Total Flats</b><br>
+
+{{ total_flats }}
+
+</p>
+
+<br>
+
+<p>
+
+<b>Monthly Maintenance</b><br>
+
+₹{{ maintenance_amount }}
+
+</p>
+
+</div>
+
+<!-- CHART -->
+
+<div class="card chart-card">
+
+<h3>
+
+Financial Overview
+
+</h3>
+
+<div class="chart-wrapper">
+
+<canvas id="financeChart"></canvas>
+
+</div>
+
+<div class="expense-total">
+
+Collection :
+₹{{ total_collection }}
+
+<br><br>
+
+Expense :
+₹{{ total_expense }}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <a href="/" class="{% if request.path=='/' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="/flats" class="{% if request.path=='/flats' %}active{% endif %}">
+        <i class="fa-solid fa-building"></i>
+    </a>
+
+    <a href="/expenses" class="{% if request.path=='/expenses' %}active{% endif %}">
+        <i class="fa-solid fa-sack-dollar"></i>
+    </a>
+
+    <a href="/settings" class="{% if '/settings' in request.path or '/owner' in request.path or '/change_' in request.path or '/edit_apartment' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(
+
+document.getElementById("financeChart"),
+
+{
+
+type:"doughnut",
+
+data:{
+
+labels:[
+
+"Collection",
+
+"Expense"
+
+],
+
+datasets:[{
+
+data:[
+
+{{ total_collection }},
+
+{{ total_expense }}
+
+],
+
+backgroundColor:[
+
+"#38bdf8",
+
+"#ef4444"
+
+],
+
+borderWidth:0,
+
+hoverOffset:18
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false,
+
+cutout:"72%",
+
+plugins:{
+
+legend:{
+
+position:"bottom",
+
+labels:{
+
+color:"white",
+
+padding:18,
+
+font:{
+
+size:13
+
+}
+
+}
+
+}
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+<script>
+
+document.querySelectorAll(".card,.stat-card").forEach((card,index)=>{
+
+card.style.opacity=0;
+
+card.style.transform="translateY(20px)";
+
+setTimeout(()=>{
+
+card.style.transition=".35s";
+
+card.style.opacity=1;
+
+card.style.transform="translateY(0)";
+
+},index*90);
+
+});
+
+</script>
+
+</body>
+
+</html>
